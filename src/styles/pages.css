@@ -47,7 +47,7 @@
 }
 .hero__title { margin: 0; display: grid; justify-items: start; gap: 0.04em; }
 .hero__display {
-  font-weight: 900; font-stretch: 118%; text-transform: lowercase; line-height: 0.92; letter-spacing: -0.045em;
+  font-weight: 900; font-stretch: 118%; text-transform: lowercase; line-height: 1.2; letter-spacing: -0.045em;
   font-size: clamp(2.2rem, 5.2vw, 4.9rem);
   background: linear-gradient(180deg, #ffffff 28%, #b9c8ff 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
