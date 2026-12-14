@@ -1,5 +1,5 @@
 /* components/ui/Marquee.tsx: the moving text band. It drifts, it leans with the scroll speed,
-   and it slows down when the pointer is over it. A button stops it. */
+   and it slows down when the pointer is over it. */
 
 import { Fragment, useEffect, useRef } from "react";
 import { config } from "../../content/config";
@@ -7,7 +7,6 @@ import { clamp, lerp } from "../../lib/dom";
 import { motion } from "../../lib/motion";
 import { scroll } from "../../lib/ticker";
 import { useTicker } from "../../hooks/useTicker";
-import { useMotionEnabled, useMotionSystemReduced } from "../../hooks/useMotion";
 
 function accentFor(word: string): string {
   const match = config.sports.find((s) => s.name.toUpperCase() === word.toUpperCase());
@@ -31,8 +30,6 @@ export function Marquee({ words }: { words: string[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const state = useRef({ pos: 0, dirS: 1, skew: 0, hover: false, visible: true, gw: 0 });
-  const motionOn = useMotionEnabled();
-  const systemReduced = useMotionSystemReduced();
 
   useTicker((dt) => {
     const track = trackRef.current;
@@ -92,17 +89,6 @@ export function Marquee({ words }: { words: string[] }) {
           <Group words={words} />
           <Group words={words} />
         </div>
-      </div>
-      <div className="marquee__bar">
-        <button
-          className="marquee__toggle"
-          type="button"
-          aria-pressed={!motionOn}
-          hidden={systemReduced}
-          onClick={() => motion.toggle()}
-        >
-          {motionOn ? "Pause motion" : "Play motion"}
-        </button>
       </div>
     </section>
   );

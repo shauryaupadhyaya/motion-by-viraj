@@ -179,21 +179,17 @@ body::after {
 
 main, .site-header, .site-footer, .photo, .sport, .index, .contact, .page-hero, .about { position: relative; }
 
+/* buttons and chips carry their own transitions, so they are not listed here */
 html.js:not(.reduce-motion) .site-header,
-html.js:not(.reduce-motion) .btn,
 html.js:not(.reduce-motion) .index__row,
 html.js:not(.reduce-motion) .photo__mask img,
 html.js:not(.reduce-motion) .photo__label,
 html.js:not(.reduce-motion) .marquee__word,
-html.js:not(.reduce-motion) .sport__title,
-html.js:not(.reduce-motion) .chip {
+html.js:not(.reduce-motion) .sport__title {
   transition: transform 0.5s var(--ease), opacity 0.5s var(--ease), box-shadow 0.5s var(--ease), filter 0.5s var(--ease), background 0.5s var(--ease), border-color 0.5s var(--ease);
 }
 
-html.js:not(.reduce-motion) .site-header:hover,
-html.js:not(.reduce-motion) .btn:hover,
-html.js:not(.reduce-motion) .index__row:hover,
-html.js:not(.reduce-motion) .chip:hover {
+html.js:not(.reduce-motion) .index__row:hover {
   transform: translateY(-1px);
 }
 

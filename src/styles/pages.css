@@ -352,6 +352,7 @@
 .chip__dot { width: 0.7em; aspect-ratio: 1; border-radius: 50%; background: var(--accent, var(--ink)); flex: none; }
 .chip__count { opacity: 0.6; font-variant-numeric: tabular-nums; }
 .chip:hover { border-color: var(--accent, var(--ink)); }
+.chip:active { transform: scale(0.97); transition-duration: 0.12s; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chip[aria-pressed="true"] .chip__dot { box-shadow: 0 0 0 2px var(--bg); }
 .gallery-wrap { max-width: var(--maxw); margin: 0 auto; padding: clamp(18px, 3vw, 40px) var(--gutter) clamp(40px, 6vw, 90px); }

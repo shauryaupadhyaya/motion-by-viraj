@@ -95,9 +95,11 @@ function setupMagnetic(): () => void {
       it.x = lerp(it.x, it.tx, 0.18);
       it.y = lerp(it.y, it.ty, 0.18);
       if (Math.abs(it.x - it.tx) < 0.05 && Math.abs(it.y - it.ty) < 0.05 && it.tx === 0) it.x = it.y = 0;
-      const t = it.x || it.y ? `translate3d(${it.x.toFixed(2)}px,${it.y.toFixed(2)}px,0)` : "";
+      // the offset goes into custom properties, so the stylesheet's transform (lift + press) stays in charge
+      const t = `${it.x.toFixed(2)}px ${it.y.toFixed(2)}px`;
       if (t !== it.last) {
-        it.el.style.transform = t;
+        it.el.style.setProperty("--mx", `${it.x.toFixed(2)}px`);
+        it.el.style.setProperty("--my", `${it.y.toFixed(2)}px`);
         it.last = t;
       }
     }

@@ -171,7 +171,7 @@ does nothing off-screen. Scrolling itself is never intercepted or smoothed.
 
 **Comfort and accessibility:**
 - If a device is set to *reduce motion*, or the visitor turns **Animations** off (footer button, remembered), the site switches to a calm
-  version: nothing moves, nothing is hidden, the sport band becomes a still list. The band also has its own *Pause motion* button.
+  version: nothing moves, nothing is hidden, the sport band becomes a still list.
 - No flashing, no autoplay audio, no scroll-hijacking. The full-screen viewer has a big **Close** button, Esc, arrow keys, swipe
   (swipe down to close), and returns focus to the photo you opened.
 - Keyboard focus is always visible, there is a "Skip to content" link, text contrast is well above the AA standard, and photos have alt text and set sizes
