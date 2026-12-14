@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./components.css";
+@import "./pages.css";
+
+/* Tailwind is the utility layer (used by the app shell and any new work).
+   The MOTION design system lives in the three imported sheets, because the
+   look depends on custom type settings, masks and keyframes that utilities
+   cannot express. Utilities are available everywhere, and they win where used
+   only if they come later in the cascade. */

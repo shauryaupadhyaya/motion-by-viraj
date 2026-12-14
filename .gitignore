@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Dependencies (only needed once the React app is added)
+node_modules/
+dist/
+
+# Original, full-size photos. Keep them out of the published folder.
+originals/
+
+# Local agent/tool settings, not part of the site
+.claude/
+.agents/
+
+# The skills lock file is only for local tooling
+skills-lock.json
