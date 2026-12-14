@@ -34,28 +34,26 @@ export const config: SiteConfig = {
     heroWord: "motionbyviraj",
     heroLine: "sport, held still.",
     heroSub:
-      "Sports photography built around the split second: the strike, the save, the celebration. " +
-      "Football, basketball and volleyball in Singapore.",
+      "Sports photography built around one half second. " +
+      "Football, basketball and volleyball in Singapore, shot during play.",
     heroPrimaryLabel: "View portfolio",
 
     /* The photos that float around the 3D camera. Use 6 to 9 landscape photos. */
     heroOrbit: [
-      "images/placeholders/football-03.jpg",
-      "images/placeholders/basketball-02.jpg",
-      "images/placeholders/volleyball-03.jpg",
-      "images/placeholders/football-06.jpg",
-      "images/placeholders/basketball-04.jpg",
-      "images/placeholders/volleyball-01.jpg",
-      "images/placeholders/football-04.jpg",
-      "images/placeholders/basketball-08.jpg",
+      "images/volleyball/DSC04721.JPG",
+      "images/volleyball/DSC09162.JPG",
+      "images/volleyball/DSC09299.JPG",
+      "images/volleyball/DSC09346.JPG",
+      "images/volleyball/DSC09445.JPG",
+      "images/volleyball/IMG_4860.JPG",
     ],
 
     marquee: ["FOOTBALL", "BASKETBALL", "VOLLEYBALL", "MOTION BY VIRAJ"],
 
     introEyebrow: "motion",
     intro:
-      "Motion by Viraj is sports photography built around the split second - the strike, the save, the celebration. " +
-      "Based in Singapore, covering school games, club matches, tournaments and events.",
+      "MOTION by Viraj shoots football, basketball and volleyball in Singapore: " +
+      "school games, club matches, tournaments and events.",
 
     indexLabel: "The work",
     seeAllLabel: "See all",
@@ -67,7 +65,7 @@ export const config: SiteConfig = {
       number: "01",
       name: "Football",
       accent: "#1ad167",
-      blurb: "The sprint, the tackle and the half-second before the goal.",
+      blurb: "The sprint and the tackle, then the half-second before the goal.",
       layout: "a",
       photos: [
         { src: "images/football/reyansh xwa.jpeg", alt: "Football players contesting the ball during training", w: 1280, h: 1600, featured: true },
@@ -85,7 +83,7 @@ export const config: SiteConfig = {
       number: "02",
       name: "Basketball",
       accent: "#ff8c1a",
-      blurb: "The drive, the jump and the sound of the ball on the hardwood.",
+      blurb: "The jump, and the sound of the ball on the hardwood.",
       layout: "b",
       photos: [
         { src: "images/placeholders/basketball-01.jpg", alt: "Placeholder basketball photo 1. Replace with a real photo.", w: 1280, h: 1600, featured: true },
@@ -103,17 +101,15 @@ export const config: SiteConfig = {
       number: "03",
       name: "Volleyball",
       accent: "#ffe600",
-      blurb: "Serve, set and spike: the height, the timing and the block.",
+      blurb: "Serve, set and spike. The height and the timing of the block.",
       layout: "c",
       photos: [
-        { src: "images/placeholders/volleyball-01.jpg", alt: "Placeholder volleyball photo 1. Replace with a real photo.", w: 1600, h: 1067, featured: true },
-        { src: "images/placeholders/volleyball-02.jpg", alt: "Placeholder volleyball photo 2. Replace with a real photo.", w: 1280, h: 1600, featured: true },
-        { src: "images/placeholders/volleyball-03.jpg", alt: "Placeholder volleyball photo 3. Replace with a real photo.", w: 1600, h: 900, featured: true },
-        { src: "images/placeholders/volleyball-04.jpg", alt: "Placeholder volleyball photo 4. Replace with a real photo.", w: 1067, h: 1600, featured: true },
-        { src: "images/placeholders/volleyball-05.jpg", alt: "Placeholder volleyball photo 5. Replace with a real photo.", w: 1600, h: 1067 },
-        { src: "images/placeholders/volleyball-06.jpg", alt: "Placeholder volleyball photo 6. Replace with a real photo.", w: 1500, h: 1500 },
-        { src: "images/placeholders/volleyball-07.jpg", alt: "Placeholder volleyball photo 7. Replace with a real photo.", w: 1280, h: 1600 },
-        { src: "images/placeholders/volleyball-08.jpg", alt: "Placeholder volleyball photo 8. Replace with a real photo.", w: 1600, h: 1067 },
+        { src: "images/volleyball/DSC04721.JPG", alt: "Volleyball match photos from the courts", w: 1600, h: 1067 },
+        { src: "images/volleyball/DSC09162.JPG", alt: "Volleyball match photos from the courts", w: 1600, h: 1067 },
+        { src: "images/volleyball/DSC09299.JPG", alt: "Volleyball match photos from the courts", w: 1600, h: 1067 },
+        { src: "images/volleyball/DSC09346.JPG", alt: "Volleyball match photos from the courts", w: 1600, h: 1067 },
+        { src: "images/volleyball/DSC09445.JPG", alt: "Volleyball match photos from the courts", w: 1600, h: 1067 },
+        { src: "images/volleyball/IMG_4860.JPG", alt: "Volleyball match photos from the courts", w: 1600, h: 1067 },
       ],
     },
   ],
@@ -134,12 +130,13 @@ export const config: SiteConfig = {
       placeholder: true,
     },
     paragraphs: [
-      "Viraj is the photographer behind MOTION, a sports photography brand in Singapore covering football, basketball and volleyball.",
+      "Viraj is the photographer behind MOTION, a sports photography brand in Singapore. " +
+      "He shoots football, basketball and volleyball at school games, club matches, tournaments and events.",
       "[Replace this paragraph with Viraj's own words: how he got into photography, what he enjoys about shooting sport, and the moments he looks for. A few honest sentences are enough.]",
     ],
     shootHeading: "What I shoot",
     bookHeading: "Booking",
-    bookText: "Booking is done in Instagram DMs. There is no online shop, cart or payment on this website.",
+    bookText: "Viraj takes bookings in Instagram DMs. This website has no shop, cart or payment.",
   },
 
   contact: {
@@ -153,7 +150,7 @@ export const config: SiteConfig = {
       "What you would like photographed (a match, a team, a tournament, individual shots)",
       "How you plan to use the photos",
     ],
-    note: "Details about payment are sorted out in the conversation after you get in touch. Nothing is paid on this website.",
+    note: "You and Viraj agree the payment in the DM conversation. Nothing is paid on this website.",
     email: "",
   },
 

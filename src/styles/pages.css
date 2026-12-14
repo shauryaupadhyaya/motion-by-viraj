@@ -85,8 +85,7 @@
   transform: translate(-50%, -50%)
              translateX(calc(var(--drift, 0) * var(--kx, 1) * 22px))
              translateX(calc(var(--scatter, 0) * var(--spread, 0px)))
-             translateY(calc(var(--scatter, 0) * var(--rise, 0px)))
-             rotate(calc(var(--rot, 0deg) + var(--scatter, 0) * var(--tilt, 0deg)));
+             translateY(calc(var(--scatter, 0) * var(--rise, 0px)));
   opacity: var(--scatter, 0);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
@@ -246,6 +245,13 @@
 .intro__text { margin: 0.7em 0 0; max-width: 22em; font-weight: 800; font-stretch: 112%; font-size: clamp(1.7rem, 4.3vw, 4.1rem); line-height: 1.08; letter-spacing: -0.02em; }
 .js:not(.reduce-motion) .intro__text .w { opacity: 0.18; transition: opacity 0.6s var(--ease); }
 .js:not(.reduce-motion) .intro__text .w.is-lit { opacity: 1; }
+
+.tl-num { color: var(--ink); }
+  .tl-muted { color: var(--muted); }
+  .tl-active { background: var(--ink); }
+  .tl-line { background: var(--ink); }
+  .tl-stack__list { list-style: none; margin: 0; padding: 0; }
+  .tl-stack__item { display: flex; align-items: center; gap: 0.8em; }
 
 /* ---------- index (three big rows, a photo follows the pointer) ---------- */
 .index { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter) clamp(24px, 4vw, 60px); }

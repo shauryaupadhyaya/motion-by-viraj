@@ -21,12 +21,12 @@ const RAD_PER_PX = (2 * Math.PI) / 480; // 480 px of drag is one full turn
 const AUTO = (2 * Math.PI) / 150; // one slow turn in two and a half minutes
 const SCROLL = 0.0022; // extra radians for each pixel scrolled
 
-/* [photo index, left %, top %, base angle, side sway, spread px, rise px, tilt deg]
+/* [photo index, left %, top %, base angle, side sway, spread px, rise px]
    The photos fan out only when the back of the camera faces you. */
-const PEEKS: Array<[number, number, number, number, number, number, number, number]> = [
-  [0, 40, 47, -6, 1.1, -92, -34, -16],
-  [1, 45, 61, 5, 1.6, -58, 66, 12],
-  [2, 62, 46, 7, -0.9, 104, -26, 18],
+const PEEKS: Array<[number, number, number, number, number, number, number]> = [
+  [0, 40, 47, -6, 1.1, -92, -34],
+  [1, 45, 61, 5, 1.6, -58, 66],
+  [2, 62, 46, 7, -0.9, 104, -26],
 ];
 
 /** 0 at the front, 1 at the back, back to 0 after a full turn. */
@@ -196,13 +196,11 @@ export function CameraHero() {
                       {
                         "--l": p[1] + "%",
                         "--t": p[2] + "%",
-                        "--rot": p[3] + "deg",
-                        "--kx": p[4],
+                                                "--kx": p[4],
                         "--spread": p[5] + "px",
                         "--rise": p[6] + "px",
-                        "--tilt": p[7] + "deg",
                       } as CSSProperties
-                    }
+                      }
                   >
                     <img src={asset(src)} alt="" loading="eager" decoding="async" draggable={false} />
                   </div>
