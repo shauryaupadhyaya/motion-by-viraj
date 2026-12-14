@@ -152,6 +152,28 @@
 .footer__label {
   margin: 0 0 0.85em; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
 }
+.footer__badge {
+  position: fixed;
+  right: 0;
+  top: clamp(32px, 5vw, 68px);
+  transform: translateX(50%);
+  background: var(--accent, #ffe600);
+  border-radius: 0 0 1vw 1vw;
+  padding: 0.5em 1em;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  z-index: 50;
+  white-space: nowrap;
+}
+.footer__badge span:first-child { display: block; margin-right: 0.5em; }
+.footer__nav ul, .footer__social, .footer__contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.footer__nav a, .footer__social a, .footer__contact a { display: inline-block; padding: 0.28em 0; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+.footer__nav a:hover, .footer__social a:hover, .footer__ig:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.footer__contact li { padding: 0.28em 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .footer__name {
   display: inline-flex; align-items: baseline; gap: 0.35em; margin: 0 0 0.35em; text-decoration: none;
   font-weight: 900; font-stretch: 125%; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1; letter-spacing: -0.04em;
