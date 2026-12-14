@@ -13,8 +13,9 @@
 /* Runs before anything is drawn: marks that JavaScript works, and applies the motion preference. */
 (function (d) {
   d.classList.add("js");
+  try { localStorage.removeItem("mv-motion"); } catch (e) {}
   try {
-    if (localStorage.getItem("mv-motion") === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("reduce-motion");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("reduce-motion");
   } catch (e) {}
 })(document.documentElement);
 </script>

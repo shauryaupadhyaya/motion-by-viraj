@@ -152,24 +152,6 @@
 .footer__label {
   margin: 0 0 0.85em; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
 }
-.footer__badge {
-  position: fixed;
-  right: 0;
-  top: clamp(32px, 5vw, 68px);
-  transform: translateX(50%);
-  background: var(--accent, #ffe600);
-  border-radius: 0 0 1vw 1vw;
-  padding: 0.5em 1em;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--bg);
-  box-shadow: 0 0 20px rgba(255,255,255,0.1);
-  z-index: 50;
-  white-space: nowrap;
-}
-.footer__badge span:first-child { display: block; margin-right: 0.5em; }
 .footer__nav ul, .footer__social, .footer__contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .footer__nav a, .footer__social a, .footer__contact a { display: inline-block; padding: 0.28em 0; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
 .footer__nav a:hover, .footer__social a:hover, .footer__ig:hover { text-decoration: underline; text-underline-offset: 0.3em; }
@@ -201,13 +183,17 @@
   font-size: clamp(4rem, 21vw, 22rem); text-align: center; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.55);
   text-shadow: 0 0 40px rgba(120, 150, 255, 0.16); user-select: none; white-space: nowrap;
 }
-.motion-switch { display: inline-flex; gap: 10px; align-items: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
-.motion-switch { transition: border-color 0.25s var(--ease), transform 0.2s var(--ease); }
-.motion-switch:hover:not(:disabled) { border-color: var(--ink); }
-.motion-switch:active:not(:disabled) { transform: scale(0.97); }
-.motion-switch:disabled { opacity: 0.7; cursor: default; }
-.motion-switch__state { color: var(--ink); }
 @media (max-width: 760px) { .footer__cols { grid-template-columns: 1fr; } }
+
+/* ---------- big white MOTION text ---------- */
+.footer__big {
+  margin: clamp(8px, 1.6vw, 20px) 0 -0.16em; font-weight: 900; font-stretch: 125%; text-transform: uppercase; line-height: 0.72; letter-spacing: -0.03em; font-size: clamp(4rem, 21vw, 22rem); text-align: center; color: var(--ink); white-space: nowrap;
+}
+
+/* optional: keep simple fluid lift on hover, no zoom */
+html:not(.reduce-motion) .footer__big:hover {
+  transform: translateY(-4px);
+}
 
 /* ---------- lightbox ---------- */
 .lb { position: fixed; inset: 0; z-index: 120; --accent: #fff; --fade: 1; display: block; }
@@ -256,6 +242,62 @@
   .lb__close { min-height: 48px; padding: 0 16px 0 18px; }
 }
 .reduce-motion .lb__stage, .reduce-motion .lb__backdrop { transition: none; }
+
+/* ---------- particle text: the letters are made of particles ---------- */
+.particle-text {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: clamp(16px, 2vw, 32px) 0 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.particle-text canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* This copy keeps the space and the letter shape. It stays hidden while
+   particles run, so no solid letters show through. */
+/* base padding so particles have room around the letters */
+.particle-text__text {
+  position: relative;
+  display: block;
+  visibility: hidden;
+  color: var(--ink);
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: clamp(4rem, 21vw, 22rem);
+  line-height: 0.72;
+  letter-spacing: -0.03em;
+  user-select: none;
+  white-space: nowrap;
+  padding: clamp(12px, 2vw, 28px) clamp(16px, 3vw, 40px) clamp(12px, 2vw, 28px);
+  box-sizing: border-box;
+}
+
+/* Calm mode: no particles, only the solid word. */
+.reduce-motion .particle-text canvas {
+  display: none !important;
+}
+.reduce-motion .particle-text__text {
+  visibility: visible;
+  animation: none;
+}
+html:not(.reduce-motion) .particle-text:hover .particle-text__text {
+  transform: translateY(-2px);
+  transition: transform 0.2s var(--ease);
+}
+html:not(.reduce-motion) .particle-text:hover canvas {
+  transform: translateY(-2px);
+  transition: transform 0.2s var(--ease);
+}
 
 /* ---------- page-transition curtain ---------- */
 .curtain {

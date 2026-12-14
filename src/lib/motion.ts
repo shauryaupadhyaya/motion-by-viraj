@@ -1,24 +1,22 @@
-/* lib/motion.ts: is motion allowed? (the system setting, or the footer switch).
-   Every component asks this module instead of reading the media query itself.
-   Motion is ON unless the visitor's system asks for reduced motion OR they
-   switch it off. When it is off the page uses a calm version: no parallax, no
-   moving band, no reveal animations, nothing hidden. */
+/* lib/motion.ts: is motion allowed?
+   Motion is ON unless the visitor's own system asks for reduced motion.
+   There is no site switch. A saved "off" value from the old footer button
+   must not turn the moving banner, camera, reveals, timeline or photo
+   preview off, so it is cleared here and never read. */
 
-const STORAGE_KEY = "mv-motion";
 const query = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let userOff = false;
 try {
-  userOff = localStorage.getItem(STORAGE_KEY) === "off";
+  localStorage.removeItem("mv-motion");
 } catch {
   /* storage blocked: fine */
 }
 
-let enabled = !(query.matches || userOff);
+let enabled = !query.matches;
 const listeners = new Set<() => void>();
 
 function sync(): void {
-  enabled = !(query.matches || userOff);
+  enabled = !query.matches;
   document.documentElement.classList.toggle("reduce-motion", !enabled);
   for (const fn of listeners) fn();
 }
@@ -37,13 +35,8 @@ export const motion = {
     listeners.add(fn);
     return () => listeners.delete(fn);
   },
+  /* Kept for old callers. Motion follows the system setting only. */
   toggle(): void {
-    userOff = !userOff;
-    try {
-      localStorage.setItem(STORAGE_KEY, userOff ? "off" : "on");
-    } catch {
-      /* ignore */
-    }
     sync();
   },
 };
