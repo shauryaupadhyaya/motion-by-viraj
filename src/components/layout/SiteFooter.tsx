@@ -52,6 +52,9 @@ export function SiteFooter() {
             <span>Motion</span> <span>{systemReduced ? "Off (your device setting)" : on ? "On" : "Off"}</span>
           </button>
         </div>
+        <p className="footer__big" aria-hidden="true" data-fit="">
+          {brand.wordmark}
+        </p>
       </div>
     </footer>
   );
